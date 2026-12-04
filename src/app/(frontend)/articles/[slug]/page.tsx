@@ -23,6 +23,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     <article>
       <h1>{article.title}</h1>
       <p>{article.subtitle}</p>
+
+      {typeof article.author === 'object' && article.author && (
+        <p>Skrevet av {article.author.name}</p>
+      )}
+
+      {article.publishedDate && (
+        <p>{new Date(article.publishedDate).toLocaleDateString('nb-NO')}</p>
+      )}
+
+      {typeof article.image === 'object' && article.image?.url && (
+        <img src={article.image.url} alt={article.image.alt ?? ''} />
+      )}
+
       {article.content && <RichText data={article.content} />}
     </article>
   )
