@@ -95,8 +95,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'front-page': FrontPage;
+  };
+  globalsSelect: {
+    'front-page': FrontPageSelect<false> | FrontPageSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -516,6 +520,77 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "front-page".
+ */
+export interface FrontPage {
+  id: number;
+  layout?:
+    | (
+        | {
+            event: number | Event;
+            text?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'eventBanner';
+          }
+        | {
+            heading?: string | null;
+            reviews?: (number | Review)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'reviewLinks';
+          }
+        | {
+            heading?: string | null;
+            articles?: (number | Article)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'articleLinks';
+          }
+      )[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "front-page_select".
+ */
+export interface FrontPageSelect<T extends boolean = true> {
+  layout?:
+    | T
+    | {
+        eventBanner?:
+          | T
+          | {
+              event?: T;
+              text?: T;
+              id?: T;
+              blockName?: T;
+            };
+        reviewLinks?:
+          | T
+          | {
+              heading?: T;
+              reviews?: T;
+              id?: T;
+              blockName?: T;
+            };
+        articleLinks?:
+          | T
+          | {
+              heading?: T;
+              articles?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
