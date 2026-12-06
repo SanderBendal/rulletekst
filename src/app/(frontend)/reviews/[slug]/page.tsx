@@ -2,6 +2,7 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { notFound } from 'next/navigation'
 import { RichText } from '@payloadcms/richtext-lexical/react'
+import Dice from '@/components/Dice'
 
 export default async function ReviewPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -28,7 +29,9 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
         <h2>Fakta</h2>
         <dl>
           <dt>Terningkast</dt>
-          <dd>{review.diceScore}</dd>
+          <dd>
+            <Dice value={review.diceScore} />
+          </dd>
 
           <dt>Film</dt>
           <dd>{review.filmTitle}</dd>

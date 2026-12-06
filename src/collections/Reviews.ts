@@ -38,7 +38,7 @@ export const Reviews: CollectionConfig = {
       type: 'text',
     },
     {
-      name: 'Director',
+      name: 'director',
       type: 'text',
     },
     {
