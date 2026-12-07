@@ -52,7 +52,7 @@ header {
   top: 0;
   z-index: 10;
   background: rgb(20, 20, 24);
-  border-bottom: 1px solid rgb(60, 60, 60);
+  border-bottom: var(--border) 1px solid;
 }
 
 header ul {
@@ -246,7 +246,7 @@ header a:hover {
   padding: 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: black;
+  background: rgb(20, 20, 24);
   color: white;
   font: inherit;
 }
@@ -276,4 +276,19 @@ header a:hover {
 article > img {
   border-radius: 10px;
   margin: 24px 0;
+}
+
+/*********** Byline ***********/
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.byline img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0;
 }

@@ -25,7 +25,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <p>{article.subtitle}</p>
 
       {typeof article.author === 'object' && article.author && (
-        <p>Skrevet av {article.author.name}</p>
+        <div className="byline">
+          {typeof article.author.image === 'object' && article.author.image?.url && (
+            <img src={article.author.image.url} alt="" />
+          )}
+          <p>Skrevet av {article.author.name}</p>
+        </div>
       )}
 
       {article.publishedDate && (

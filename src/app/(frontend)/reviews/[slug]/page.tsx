@@ -25,7 +25,14 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
       <h1>{review.title}</h1>
       <p>{review.teaser}</p>
 
-      {typeof review.author === 'object' && review.author && <p>Skrevet av {review.author.name}</p>}
+      {typeof review.author === 'object' && review.author && (
+        <div className="byline">
+          {typeof review.author.image === 'object' && review.author.image?.url && (
+            <img src={review.author.image.url} alt="" />
+          )}
+          <p>Skrevet av {review.author.name}</p>
+        </div>
+      )}
       {review.publishedDate && <p>{new Date(review.publishedDate).toLocaleDateString('nb-NO')}</p>}
 
       <div className="review-top">
