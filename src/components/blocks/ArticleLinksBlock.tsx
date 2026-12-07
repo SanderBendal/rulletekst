@@ -10,7 +10,7 @@ export default function ArticleLinksBlock({ block }: { block: ArticleLinksBlockT
   return (
     <section>
       {block.heading && <h2>{block.heading}</h2>}
-      <ul>
+      <ul className="card-grid">
         {block.articles?.map((article) =>
           typeof article === 'object' && article ? (
             <li key={article.id}>

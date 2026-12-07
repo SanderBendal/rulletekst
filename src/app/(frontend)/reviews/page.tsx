@@ -13,7 +13,7 @@ export default async function ReviewsPage() {
   return (
     <>
       <h1>Reviews</h1>
-      <ul>
+      <ul className="card-grid">
         {reviews.map((review) => (
           <li key={review.id}>
             <h2>

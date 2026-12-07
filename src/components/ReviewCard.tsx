@@ -7,7 +7,7 @@ type ReviewCardProps = {
 
 export default function ReviewCard({ review }: ReviewCardProps) {
   return (
-    <article>
+    <article className="card">
       {typeof review.image === 'object' && review.image?.url && (
         <img src={review.image.url} alt={review.image.alt ?? ''} />
       )}

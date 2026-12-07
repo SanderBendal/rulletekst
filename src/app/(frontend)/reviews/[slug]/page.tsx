@@ -25,39 +25,39 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
       <h1>{review.title}</h1>
       <p>{review.teaser}</p>
 
-      <aside>
-        <h2>Fakta</h2>
-        <dl>
-          <dt>Terningkast</dt>
-          <dd>
-            <Dice value={review.diceScore} />
-          </dd>
-
-          <dt>Film</dt>
-          <dd>{review.filmTitle}</dd>
-
-          <dt>Regissør</dt>
-          <dd>{review.director}</dd>
-
-          <dt>Lengde</dt>
-          <dd>{review.runtime} minutter</dd>
-
-          <dt>Aldersgrense</dt>
-          <dd>{review.ageRating}</dd>
-
-          <dt>Hovedroller</dt>
-          <dd>{review.mainActors}</dd>
-        </dl>
-      </aside>
-
       {typeof review.author === 'object' && review.author && <p>Skrevet av {review.author.name}</p>}
-
       {review.publishedDate && <p>{new Date(review.publishedDate).toLocaleDateString('nb-NO')}</p>}
 
-      {typeof review.image === 'object' && review.image?.url && (
-        <img src={review.image.url} alt={review.image.alt ?? ''} />
-      )}
+      <div className="review-top">
+        {typeof review.image === 'object' && review.image?.url && (
+          <img src={review.image.url} alt={review.image.alt ?? ''} />
+        )}
 
+        <aside className="fact-box">
+          <h2>Fakta</h2>
+          <dl>
+            <dt>Terningkast</dt>
+            <dd>
+              <Dice value={review.diceScore} />
+            </dd>
+
+            <dt>Film</dt>
+            <dd>{review.filmTitle}</dd>
+
+            <dt>Regissør</dt>
+            <dd>{review.director}</dd>
+
+            <dt>Lengde</dt>
+            <dd>{review.runtime} minutter</dd>
+
+            <dt>Aldersgrense</dt>
+            <dd>{review.ageRating}</dd>
+
+            <dt>Hovedroller</dt>
+            <dd>{review.mainActors}</dd>
+          </dl>
+        </aside>
+      </div>
       {review.content && <RichText data={review.content} />}
     </article>
   )

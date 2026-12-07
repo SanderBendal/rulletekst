@@ -41,7 +41,7 @@ export default function SignupForm({ eventId }: SignupFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="signup-form">
       <h2>Meld deg på</h2>
 
       <label htmlFor="name">Navn</label>

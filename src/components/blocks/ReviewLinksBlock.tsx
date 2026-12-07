@@ -10,7 +10,7 @@ export default function ReviewLinksBlock({ block }: { block: ReviewLinksBlockTyp
   return (
     <section>
       {block.heading && <h2>{block.heading}</h2>}
-      <ul>
+      <ul className="card-grid">
         {block.reviews?.map((review) =>
           typeof review === 'object' && review ? (
             <li key={review.id}>

@@ -13,7 +13,7 @@ export default async function ArticlesPage() {
   return (
     <>
       <h1>Articles</h1>
-      <ul>
+      <ul className="card-grid">
         {articles.map((article) => (
           <li key={article.id}>
             <h2>

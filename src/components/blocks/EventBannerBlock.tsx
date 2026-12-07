@@ -11,13 +11,15 @@ export default function EventBannerBlock({ block }: { block: EventBannerBlockTyp
   if (typeof event !== 'object' || !event) return null
 
   return (
-    <section>
+    <section className="banner">
       {typeof event.image === 'object' && event.image?.url && (
         <img src={event.image.url} alt={event.image.alt ?? ''} />
       )}
       <h2>{event.title}</h2>
       {block.text && <p>{block.text}</p>}
-      <Link href={`/events/${event.slug}`}>Les mer om filmkvelden</Link>
+      <Link className="button" href={`/events/${event.slug}`}>
+        Les mer om filmkvelden
+      </Link>
     </section>
   )
 }

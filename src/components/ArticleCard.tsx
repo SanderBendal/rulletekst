@@ -7,7 +7,7 @@ type ArticleCardProps = {
 
 export default function ArticleCard({ article }: ArticleCardProps) {
   return (
-    <article>
+    <article className="card">
       {typeof article.image === 'object' && article.image?.url && (
         <img src={article.image.url} alt={article.image.alt ?? ''} />
       )}
