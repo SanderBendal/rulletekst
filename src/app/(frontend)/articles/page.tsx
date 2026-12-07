@@ -1,6 +1,6 @@
 import { getPayload } from 'payload'
 import config from '@/payload.config'
-import Link from 'next/link'
+import ArticleCard from '@/components/ArticleCard'
 
 export default async function ArticlesPage() {
   const payload = await getPayload({ config })
@@ -12,14 +12,11 @@ export default async function ArticlesPage() {
 
   return (
     <>
-      <h1>Articles</h1>
+      <h1>Artikler</h1>
       <ul className="card-grid">
         {articles.map((article) => (
           <li key={article.id}>
-            <h2>
-              <Link href={`/articles/${article.slug}`}>{article.title}</Link>
-            </h2>
-            <p>{article.subtitle}</p>
+            <ArticleCard article={article} />
           </li>
         ))}
       </ul>

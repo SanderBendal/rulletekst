@@ -58,6 +58,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
           </dl>
         </aside>
       </div>
+
       {review.content && <RichText data={review.content} />}
     </article>
   )

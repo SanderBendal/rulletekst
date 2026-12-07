@@ -21,7 +21,7 @@ export const Signups: CollectionConfig = {
           limit: 1,
         })
         if (existing.totalDocs > 0) {
-          throw new Error('Du er allerede påmeldt for denne filmen.')
+          throw new APIError('Du er allerede påmeldt for denne filmen.', 400, undefined, true)
         }
         return data
       },
